@@ -75,6 +75,31 @@ By setting `@Yacl#exclude` to true, the annotated element will not be included i
 
 By setting `@Yacl#collapsed` to true on an option group, it will be collapsed by default.
 
+### Controllers
+The option controller by default is determined by the field type. It can be set to any type, however, mismatching 
+types will cause compilation errors.
+
+Booleans default to using the tick box controller, however, this can be set to the boolean controller that simply 
+toggles between `"true"` and `"false"`:
+```java
+public class YourClass {
+    @Configurable(value = "your_field", controller = ControllerType.BOOL)
+    public static boolean yourField;
+}
+```
+
+### Option Type
+
+`@Yacl#type` allows you to specify multiple `OptionType`s for how the game should behave when the option is changed.
+<br>Valid types are:
+<pre>
+OptionType.GAME_RESTART;
+OptionType.RELOAD_CHUNKS;
+OptionType.WORLD_RENDER_UPDATE;
+OptionType.ASSET_RELOAD;
+</pre>
+`type` is transitive
+
 ### Descriptioner
 See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
 
@@ -104,19 +129,6 @@ public class YourClass {
 }
 ```
 
-### Controllers
-The option controller by default is determined by the field type. It can be set to any type, however, mismatching 
-types will cause compilation errors.
-
-Booleans default to using the tick box controller, however, this can be set to the boolean controller that simply 
-toggles between `"true"` and `"false"`:
-```java
-public class YourClass {
-    @Configurable(value = "your_field", controller = ControllerType.BOOL)
-    public static boolean yourField;
-}
-```
-
 ### Value Formatting
 See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
 
@@ -135,18 +147,6 @@ public class YourClass {
 ```
 Some controllers do not accept a value formatter, such as the tick box controller, the formatter argument will be 
 ignored in these cases.
-
-### Option Type
-
-`@Yacl#type` allows you to specify multiple `OptionType`s for how the game should behave when the option is changed.
-<br>Valid types are:
-<pre>
-OptionType.GAME_RESTART;
-OptionType.RELOAD_CHUNKS;
-OptionType.WORLD_RENDER_UPDATE;
-OptionType.ASSET_RELOAD;
-</pre>
-`type` is transitive
 
 ### Listeners
 See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
