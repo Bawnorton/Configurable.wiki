@@ -21,7 +21,7 @@ If a field fails to deserialize, or its value violates its constraints, it will 
 `@Configurable` has 3 constraints:
 1. <b>Clamped</b>
    - Set via `@Configurable#min` and `@Configurable#max`
-   - `min` must be at most equal to `max`, and vice versa, otherwise a compile error is thrown
+   - `min` must be at most equal to `max`, and vice versa, otherwise it will fail to compile
 2. <b>Regex</b>
    - Set via `@Configurable#regex`
    - Accepts a regex pattern, if the pattern cannot be compiled an `@IllegalConfigException` is thrown when the config is laoded
