@@ -6,7 +6,7 @@ If YACL is not present at compile time, the YACL UI generator will not be genera
 If YACL is not present at runtime, the config UI will open a prompt for the user to install YACL to view and edit the config in-game.
 
 ### Names
-All YACL elements will default to having the translatable names with keys along the lines of 
+All YACL elements will default to having the translatable names with keys along the lines of<br>
 `configurable.modid.yacl.<section>.<value>`
 
 ### Options and Option Groups
