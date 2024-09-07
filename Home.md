@@ -1,0 +1,154 @@
+Configurable is a compile/runtime config library that allows config settings to be decentralised, centralised or a 
+combination of both if you like. The premise behind Configurable is everything is done for you, so all you need to worry 
+about is what you want to configure, but you can overwrite most settings if you like.
+
+## `@Configurable`
+The backbone of this library is the `@Configurable` annotation. It allows you configure whatever you annotate.
+
+Simple example:
+```java
+public class YourClass { 
+    @Configurable 
+    public static boolean yourField;
+}
+```
+```json
+{
+   "yourField": false
+}
+```
+### Defaults
+The default value is determined by whatever is assigned to the field at compile time.<br>
+If a field fails to deserialize, or its value violates its constraints, it will fall back to the default.
+
+### Constraints
+`@Configurable` has 3 constraints:
+1. <b>Clamped</b>
+   - Set via `@Configurable#min` and `@Configurable#max`
+   - `min` must be at most equal to `max`, and vice versa, otherwise a compile error is thrown
+2. <b>Regex</b>
+   - Set via `@Configurable#regex`
+   - Accepts a regex pattern, if the pattern cannot be compiled an `@IllegalConfigException` is thrown when the config is laoded
+3. <b>Predicate</b>
+   - Set via `@Configurable#predicate`
+   - Accepts the name of a method. See [Method Based Options](#method-based-options)
+
+If a constraint is violated by a config value, it will fallback to the default, however, if the default violates its 
+constraints then an `@IllegalConfigException` is thrown when the config is loaded.
+
+### Keys
+By default the name of the key for a `@Configurable` element is its name, however, this can be overwritten like so:
+```java
+public class YourClass { 
+    @Configurable("your_field")
+    public static boolean yourField;
+}
+```
+```json
+{
+   "your_field": false
+}
+```
+### Nesting
+Configurable mimics program structure in the generated config, thus, nesting is trival.
+```java
+@Configurable("your_class")
+public class YourClass { 
+    @Configurable("your_field")
+    public static boolean yourField;
+}
+```
+```json
+{
+   "your_class": {
+      "your_field": false 
+   }
+}
+```
+Configurable supports deep nesting
+```java
+@Configurable("your_class")
+public class YourClass { 
+    @Configurable("your_other_class")
+    public class YourOtherClass { 
+        @Configurable("your_field")
+        public static boolean yourField;
+    }
+}
+```
+```json
+{
+   "your_class": {
+      "your_other_class": {
+         "your_field": false  
+      }
+   }
+}
+```
+If an intermediary class does not have the `@Configurable` annotation, the nesting chain is broken and it resets to top-level
+```java
+@Configurable("your_class")
+public class YourClass { 
+    @Configurable("your_field")
+    public static int yourField;
+    
+    public class YourOtherClass { 
+        @Configurable("your_other_field")
+        public static boolean yourOtherField;
+    }
+}
+```
+```json
+{
+   "your_class": {
+      "your_field": 0
+   },
+   "your_other_field": false
+}
+```
+#### Note
+Configurable classes cannot exist without a configurable field or subclass, so:
+```java
+@Configurable("your_class")
+public class YourClass {
+   public static boolean yourField;
+}
+```
+will fail to compile.
+
+### Method Based Options
+Some options in `@Configurable` and contained annotations are method based.<br>
+This means that they expect the name of a method to be used to control some behaviour.
+
+These methods must be `public` and  `static` and match the signature outlined in the javadoc of the relevant 
+method-based option.<br> 
+For example `@Configurable#predicate` expects a method with the signature 
+<pre>
+public static boolean name(FieldType value)
+</pre>
+This would look like:
+```java
+public class YourClass { 
+    @Configurable(value = "your_field", predicate = "nonNegative")
+    public static int yourField;
+    
+    public static boolean nonNegative(int value) {
+        return value > 0;
+    }
+}
+```
+Method-based options also accept fully qualified references for methods outside of the class where the configurable element is:
+```java
+public class YourClass { 
+    @Configurable(value = "your_field", predicate = "com.your.package.OtherClass#nonNegative")
+    public static int yourField;
+}
+```
+```java
+public class OtherClass {
+   public static boolean nonNegative(int value) {
+      return value > 0;
+   }
+}
+```
+The config will fail to compile if the method specified cannot be found or is inaccessible 
