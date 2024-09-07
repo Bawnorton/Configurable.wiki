@@ -136,7 +136,7 @@ public class YourClass {
 Method-based options also accept fully qualified references for methods outside of the class where the configurable element is:
 ```java
 public class YourClass { 
-    @Configurable(value = "your_field", predicate = "com.your.package.OtherClass#nonNegative")
+    @Configurable(value = "your_field", predicate = "com.your.project.OtherClass#nonNegative")
     public static int yourField;
 }
 ```
