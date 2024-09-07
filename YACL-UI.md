@@ -76,7 +76,7 @@ By setting `@Yacl#exclude` to true, the annotated element will not be included i
 By setting `@Yacl#collapsed` to true on an option group, it will be collapsed by default.
 
 ### Descriptioner
-See [Method Based Options]()
+See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
 
 `@Yacl#descriptioner` expects the name of a method that will be used to determine the text description of an option 
 or option group.<br>
@@ -118,7 +118,7 @@ public class YourClass {
 ```
 
 ### Value Formatting
-See [Method Based Options]()
+See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
 
 `@Yacl#formatter` expects the name of a method that will be used to determine the displayed value of the controller 
 for an option.<br>
@@ -148,7 +148,7 @@ OptionType.ASSET_RELOAD;
 </pre>
 
 ### Listeners
-See [Method Based Options]()
+See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
 
 `@Yacl#listeners` expects the names of one or more method to listen to changes to the value of the annotated option 
 within the config UI.<br>
@@ -183,7 +183,7 @@ public class YourClass {
 }
 ```
 Or use a custom image renderer.<br>
-See [Method Based Options]()
+See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
 ```java
 public class YourClass { 
     @Configurable(value = "your_field", yacl = @Yacl(image = @Image(type = ImageType.WEBP, custom = "yourImageRenderer")))
