@@ -146,6 +146,7 @@ OptionType.RELOAD_CHUNKS;
 OptionType.WORLD_RENDER_UPDATE;
 OptionType.ASSET_RELOAD;
 </pre>
+`type` is transitive
 
 ### Listeners
 See [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
@@ -210,5 +211,13 @@ public class YourClass {
             }
         };
     }
+}
+```
+`image` is transitive. To remove an inherited image you can do the following:
+```java
+@Configurable(value = "your_class", yacl = @Yacl(image = @Image("minecraft:textures/item/gold_ingot.png")))
+public class YourClass {
+    @Configurable(value = "your_field", yacl = @Yacl(image = @Image))
+    public static boolean yourField;
 }
 ```
