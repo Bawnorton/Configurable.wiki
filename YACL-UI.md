@@ -71,7 +71,7 @@ public class YourClass {
 By setting `@Yacl#exclude` to true, the annotated element will not be included in the generated UI.<br>
 `exclude` is transitive
 
-### Collapsed
+### Collapsing
 
 By setting `@Yacl#collapsed` to true on an option group, it will be collapsed by default.
 
