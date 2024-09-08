@@ -1,0 +1,1 @@
+This was originally integrated as a part of [BetterTrims](https://github.com/Bawnorton/BetterTrims), however, it has since been de-coupled and generalised. Feel free to view it's source for an example implementation
