@@ -1,4 +1,3 @@
-### Configurable
 - [Home](https://github.com/Bawnorton/Configurable/wiki)
 - [Configurable](https://github.com/Bawnorton/Configurable/wiki/Configurable)
   - [Defaults](https://github.com/Bawnorton/Configurable/wiki/Configurable#defaults)
