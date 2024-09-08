@@ -1,7 +1,9 @@
-Configurable provides an api to handle tasks that can't be done automatically.
+Configurable provides an api for various other tasks
 
-## Registering
-### I am using Fabric
+<details>
+<summary><h3>Registering</h3></summary>
+
+#### I am using Fabric
 Inside your `fabric.mod.json` you will need to add the following entrypoint:
 ```json
   "entrypoints": {
@@ -10,9 +12,24 @@ Inside your `fabric.mod.json` you will need to add the following entrypoint:
     ]
   }
 ```
-### I am using NeoForge or anything else
+#### I am using NeoForge or anything else
 You will need to declare a service called `com.bawnorton.configurable.api.ConfigurableApi` inside the `META-INF/services/` directory.<br>
 The content of this file will need to be a reference to your `ConfigurableApi` implementation(s):
 ```
 com.example.mod.YourModConfigurableApiImpl
 ```
+
+</details>
+<details>
+<summary><h3>Using</h3></summary>
+
+### Type Adapters
+Registering additional type adapters may be desired for serialising and deserialising complex objects, such as `Block`s. Implementing
+`getTypeAdapters()` allows you to provide additional type adapters to the internal serialiser;
+
+### Config Loading/Saving
+You can modify the saved / loaded config by implementing `beforeSave()` or `afterLoad()` which both accept and return the generated config.
+
+### :warning: Required for Non-Fabric :warning: 
+Configurable cannot tell which mod a service is provided from, thus, non-fabric users must implement `getModId()` in their api impl and return their mod id
+</details>
