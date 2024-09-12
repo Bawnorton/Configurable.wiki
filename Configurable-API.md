@@ -31,5 +31,5 @@ Registering additional type adapters may be desired for serialising and deserial
 You can modify the saved / loaded config by implementing `beforeSave()` or `afterLoad()` which both accept and return the generated config.
 
 ### :warning: Required for Non-Fabric :warning: 
-Configurable cannot tell which mod a service is provided from, thus, non-fabric users must implement `getConfigName()` in their api impl and return the name of their config (your modid on NeoForge)
+Configurable cannot tell which mod a service is provided from, thus, non-fabric users must implement `getConfigName()` in their api impl and return the name of their config (Should be your modid on NeoForge)
 </details>
