@@ -112,6 +112,10 @@ public class YourClass {
 ```
 will fail to compile.
 
+### Transitivity
+Some `@Configurable` options have <b><i>Transitive</i></b> in their javadoc, this means that any nested elements will 
+inherit that value if they do not specify it themselves.
+
 ### Method Based Options
 Some options in `@Configurable` and contained annotations are method based.<br>
 This means that they expect the name of a method to be used to control some behaviour.
