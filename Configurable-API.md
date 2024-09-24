@@ -25,7 +25,7 @@ com.example.mod.YourModConfigurableApiImpl
 
 ### Type Adapters
 Registering additional type adapters may be desired for serialising and deserialising complex objects, such as `Block`s. Implementing
-`getTypeAdapters()` allows you to provide additional type adapters to the internal serialiser;
+`getTypeAdapters()` allows you to provide additional type adapters to the internal serialiser.
 
 ### Config Loading/Saving
 You can modify the saved / loaded config by implementing `beforeSave()` or `afterLoad()` which both accept and return the generated config.
