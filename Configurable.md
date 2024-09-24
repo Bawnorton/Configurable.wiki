@@ -116,6 +116,12 @@ will fail to compile.
 Some `@Configurable` options have <b><i>Transitive</i></b> in their javadoc, this means that any nested elements will 
 inherit that value if they do not specify it themselves.
 
+### Server Enforcement
+By default all entries are enforced by the server such that if a client attempts to change the value of an option and that option is server enforced, the change will be rejected. When a client joins their config will be synced with the server config. Whether a `@Configurable` option is server enforced can be set via `serverEnforces`. This value defaults to true if no [API](https://github.com/Bawnorton/Configurable/wiki/Configurable-API) implementation is provided, if one is provided then it defaults to the API implementation. 
+
+#### Note
+If `serverEnforces` is `false` for an option then the inverse is true and it becomes client enforced and the server cannot change the value.
+
 ### Method Based Options
 Some options in `@Configurable` and contained annotations are method based.<br>
 This means that they expect the name of a method to be used to control some behaviour.
