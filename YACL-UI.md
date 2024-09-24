@@ -37,10 +37,6 @@ public class YourClass {
 ```
 will create the option `your_field` and the option group `your_other_class` that contains the option `your_other_field`
 
-### Transitivity
-Some `@Yacl` options have <b><i>Transitive</i></b> in their javadoc, this means that any nested elements will 
-inherit that value if they do not specify it themselves.
-
 ### Categories
 The category of an option / option-group is determined by its package:
 ```java
