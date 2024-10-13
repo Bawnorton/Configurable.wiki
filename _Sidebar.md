@@ -4,6 +4,7 @@
   - [Constraints](https://github.com/Bawnorton/Configurable/wiki/Configurable#constraints)
   - [Keys](https://github.com/Bawnorton/Configurable/wiki/Configurable#keys)
   - [Nesting](https://github.com/Bawnorton/Configurable/wiki/Configurable#nesting)
+  - [Comments](https://github.com/Bawnorton/Configurable/wiki/Configurable#comments)
   - [Transitivity](https://github.com/Bawnorton/Configurable/wiki/Configurable#transitivity)
   - [Server Enforcement](https://github.com/Bawnorton/Configurable/wiki/Configurable#server-enforcement)
   - [Method Based Options](https://github.com/Bawnorton/Configurable/wiki/Configurable#method-based-options)
