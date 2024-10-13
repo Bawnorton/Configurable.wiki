@@ -77,7 +77,7 @@ public class YourClass {
 ```
 ```json5
 {
-   your_clas": {
+   your_class: {
       your_other_class: {
          your_field: false  
       }
