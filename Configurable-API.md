@@ -20,19 +20,21 @@ com.example.mod.YourModConfigurableApiImpl
 ```
 
 </details>
-<details>
-<summary><h3>Using</h3></summary>
+<h3>Using</h3>
 
 ### Type Adapters
 Registering additional type adapters may be desired for serialising and deserialising complex objects, such as `Block`s. Implementing
 `getTypeAdapters()` allows you to provide additional type adapters to the internal serialiser.
 
 ### Config Loading/Saving
-You can modify the saved / loaded config by implementing `beforeSave()` or `afterLoad()` which both accept and return the generated config.
+You can modify the saved / loaded config by implementing `beforeSave` or `afterLoad` which both accept and return the generated config.
+You can also apply datafixing to the config that is about to be loaded by implementing `beforeLoad`
 
 ### Server Enforcement
 You can override `serverEnforces` to set the default value for all `@Configurable`'s `serverEnforces` attribute. 
 
+### Field Naming
+Implementing `defaultFieldNamingStrategy` allows you to change how field names map to keys by default
+
 ### :warning: Required for Non-Fabric :warning: 
 Configurable cannot tell which mod a service is provided from, thus, non-fabric users must implement `getConfigName()` in their api impl and return the name of their config (Should be your modid on NeoForge)
-</details>
