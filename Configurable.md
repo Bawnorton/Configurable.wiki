@@ -51,7 +51,7 @@ You can also change the default naming strategy by implementing the [API](https:
 ### Nesting
 Configurable mimics program structure in the generated config, thus, nesting is trival.
 ```java
-@Configurable("your_class")
+@Configurable
 public class YourClass { 
     @Configurable
     public static boolean yourField;
