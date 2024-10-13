@@ -8,9 +8,9 @@ public class YourClass {
     public static boolean yourField;
 }
 ```
-```json
+```json5
 {
-   "your_field": false
+   your_field: false
 }
 ```
 ### Defaults
@@ -40,9 +40,9 @@ public class YourClass {
     public static boolean yourField;
 }
 ```
-```json
+```json5
 {
-   "YOUR_FIELD": false
+   YOUR_FIELD: false
 }
 ```
 
@@ -57,10 +57,10 @@ public class YourClass {
     public static boolean yourField;
 }
 ```
-```json
+```json5
 {
-   "your_class": {
-      "your_field": false 
+   your_class: {
+      your_field: false 
    }
 }
 ```
@@ -75,11 +75,11 @@ public class YourClass {
     }
 }
 ```
-```json
+```json5
 {
-   "your_class": {
-      "your_other_class": {
-         "your_field": false  
+   your_clas": {
+      your_other_class: {
+         your_field: false  
       }
    }
 }
@@ -97,12 +97,12 @@ public class YourClass {
     }
 }
 ```
-```json
+```json5
 {
-   "your_class": {
-      "your_field": 0
+   your_class: {
+      your_field: 0
    },
-   "your_other_field": false
+   your_other_field: false
 }
 ```
 #### Note
@@ -134,10 +134,10 @@ public class YourClass {
 ```json5
 {
    // Some Comment
-   "your_class": {
+   your_class: {
       // Some Multi-line
       // Comment
-      "your_field": false 
+      your_field: false 
    }
 }
 ```
