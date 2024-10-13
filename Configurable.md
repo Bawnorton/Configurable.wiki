@@ -10,12 +10,12 @@ public class YourClass {
 ```
 ```json
 {
-   "yourField": false
+   "your_field": false
 }
 ```
 ### Defaults
 The default value is determined by whatever is assigned to the field at compile time.<br>
-If a field fails to deserialize, or its value violates its constraints, it will fall back to the default.
+If a field fails to deserialise, or its value violates its constraints, it will fall back to the default.
 
 ### Constraints
 `@Configurable` has 3 constraints:
@@ -33,24 +33,27 @@ If a constraint is violated by a config value, it will fallback to the default, 
 constraints then an `@IllegalConfigException` is thrown when the config is loaded.
 
 ### Keys
-By default the name of the key for a `@Configurable` element is its name, however, this can be overwritten like so:
+By default the name of the key for a `@Configurable` element is the element's name in `snake_case`, however, this can be overwritten like so:
 ```java
 public class YourClass { 
-    @Configurable("your_field")
+    @Configurable("YOUR_FIELD")
     public static boolean yourField;
 }
 ```
 ```json
 {
-   "your_field": false
+   "YOUR_FIELD": false
 }
 ```
+
+You can also change the default naming strategy by implementing the [API](https://github.com/Bawnorton/Configurable/wiki/Configurable-API) and overriding `defaultFieldNamingStrategy`.
+
 ### Nesting
 Configurable mimics program structure in the generated config, thus, nesting is trival.
 ```java
 @Configurable("your_class")
 public class YourClass { 
-    @Configurable("your_field")
+    @Configurable
     public static boolean yourField;
 }
 ```
@@ -63,11 +66,11 @@ public class YourClass {
 ```
 Configurable supports deep nesting
 ```java
-@Configurable("your_class")
+@Configurable
 public class YourClass { 
-    @Configurable("your_other_class")
+    @Configurable
     public class YourOtherClass { 
-        @Configurable("your_field")
+        @Configurable
         public static boolean yourField;
     }
 }
@@ -83,13 +86,13 @@ public class YourClass {
 ```
 If an intermediary class does not have the `@Configurable` annotation, the nesting chain is broken and it resets to top-level
 ```java
-@Configurable("your_class")
+@Configurable
 public class YourClass { 
-    @Configurable("your_field")
+    @Configurable
     public static int yourField;
     
     public class YourOtherClass { 
-        @Configurable("your_other_field")
+        @Configurable
         public static boolean yourOtherField;
     }
 }
@@ -105,13 +108,39 @@ public class YourClass {
 #### Note
 Configurable classes cannot exist without a configurable field or subclass, so:
 ```java
-@Configurable("your_class")
+@Configurable
 public class YourClass {
    public static boolean yourField;
 }
 ```
 will fail to compile.
 
+### Comments
+Javadoc comments on an `@Configurable` element will be copied into the generated config.
+```java
+/**
+ * Some Comment
+ */
+@Configurable
+public class YourClass { 
+    /**
+     * Some Multi-line
+     * Comment
+     */
+    @Configurable
+    public static boolean yourField;
+}
+```
+```json5
+{
+   // Some Comment
+   "your_class": {
+      // Some Multi-line
+      // Comment
+      "your_field": false 
+   }
+}
+```
 ### Transitivity
 Some `@Configurable` options have <b><i>Transitive</i></b> in their javadoc, this means that any nested elements will 
 inherit that value if they do not specify it themselves.
@@ -135,7 +164,7 @@ public static boolean name(FieldType value)
 This would look like:
 ```java
 public class YourClass { 
-    @Configurable(value = "your_field", predicate = "nonNegative")
+    @Configurable(predicate = "nonNegative")
     public static int yourField;
     
     public static boolean nonNegative(int value) {
@@ -146,7 +175,7 @@ public class YourClass {
 Method-based options also accept fully qualified references for methods outside of the class where the configurable element is:
 ```java
 public class YourClass { 
-    @Configurable(value = "your_field", predicate = "com.your.project.OtherClass#nonNegative")
+    @Configurable(predicate = "com.your.project.OtherClass#nonNegative")
     public static int yourField;
 }
 ```
