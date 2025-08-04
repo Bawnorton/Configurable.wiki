@@ -108,7 +108,7 @@ You can turn off syncing by specifying
 ``` 
 
 ### OnSet
-`@Configurable` provides an `onSet` attribute which expects a method reference for a method that is `public`, `static`, returns `void` and accepts the annotated field type and a `boolean` for whether it was set via syncing.<br>
+`@Configurable` provides an `onSet` attribute which expects a method reference for a method that is `public`, `static` and returns `void`. It must also accept the annotated field type and a `boolean` for whether it was set via syncing.<br>
 The method reference should be in the format `package.to.ClassName#methodName`.<br>
 If the method is in the same class, you can omit the class reference: `methodName`.<br>
 The boolean is only true when on the client thread so it is safe to perform client operations then.
