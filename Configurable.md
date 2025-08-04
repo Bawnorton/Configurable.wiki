@@ -4,7 +4,7 @@ The backbone of this library is the `@Configurable` annotation. It allows you co
 Simple example:
 ```java
 @Configurable 
-public static boolean yourField;
+public static boolean yourField = false;
 ```
 ```json5
 {
@@ -23,7 +23,7 @@ If a field fails to deserialise, or its value violates its [@Validator](https://
 By default the name of the key for a `@Configurable` element is the element's name in `lower_case_with_underscores`, however, this can be overwritten like so:
 ```java
 @Configurable("YOUR_FIELD")
-public static boolean yourField;
+public static boolean yourField = false;
 ```
 ```json5
 {
@@ -40,7 +40,7 @@ You can also change the default naming policy by setting `naming_policy` in the 
 Configurable allows you to define how your config element should be grouped
 ```java
 @Configurable(group = "your_group")
-public static boolean yourField;
+public static boolean yourField = false;
 ```
 ```json5
 {
@@ -56,7 +56,7 @@ public static boolean yourField;
 Configurable supports deep groups:
 ```java
 @Configurable(group = "your_group.your_deep_group")
-public static boolean yourField;
+public static boolean yourField = false;
 ```
 ```json5
 {
@@ -81,7 +81,7 @@ Javadoc comments on an `@Configurable` element will be copied into the generated
  * Comment
  */
 @Configurable
-public static boolean yourField;
+public static boolean yourField = false;
 ```
 ```json5
 {
