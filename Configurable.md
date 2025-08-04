@@ -96,7 +96,7 @@ public static boolean yourField = false;
 your_field = false
 ```
 
-## Note:
+#### Note:
 Non javadoc comments will not be included as they are not exposed to the compiler
 
 ### Syncing
