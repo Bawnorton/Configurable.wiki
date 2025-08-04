@@ -16,7 +16,7 @@ your_field = false
 ```
 
 ### Defaults
-The default value is determined by whatever is assigned to the field at compile time.<br>
+The default value is determined by whatever is on the right side of the field definition at compile time.<br>
 If a field fails to deserialise, or its value violates its [@Validator](https://gitub.com/Bawnorton/Configurable/wiki/Validator), it will fallback to the default, provided the validator allows it.
 
 ### Keys
