@@ -19,14 +19,14 @@ public static boolean mustBe42(int value) {
 Defaults to `true` and determines whether the field should fallback to the value assigned at compile time when it cannot be parsed or violates its `@Validator`
 
 ### Message
-Custom error message to be used if the validation fails and fallback is set to false.<br>
+Custom error message literal or method to be used if the validation fails and fallback is set to false.<br>
 
 If a more complex message is needed, you can pass a method reference to a custom message provider.
 The method must be `public`, `static`, accept a single parameter of the type of the annotated field, and return a `String`.<br>
 The method reference should be in the format `package.to.ClassName#methodName`.<br>
 If the method is in the same class, you can omit the class reference: `methodName`.<br>
 
-Example usage:
+For Example:
 ```java
 @Configurable(
      validator = @Validator(
