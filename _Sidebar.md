@@ -1,4 +1,5 @@
 - [Home](https://github.com/Bawnorton/Configurable/wiki)
+- [configurable.properties](https://github.com/Bawnorton/Configurable/wiki/Properties)
 - [@Configurable](https://github.com/Bawnorton/Configurable/wiki/Configurable)
   - [@Validator](https://github.com/Bawnorton/Configurable/wiki/Validator)
 - [API](https://github.com/Bawnorton/Configurable/wiki/Configurable-API)
