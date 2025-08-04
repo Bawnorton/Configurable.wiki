@@ -1,1 +1,1 @@
-TODO
+`@Validator` provides `@Configurable` with how the field should be validated and how errors should be reported.
