@@ -37,6 +37,9 @@ For Example:
 )
 public static int myField = 42;
 
+@Configurable(validator = @Validator(message = "you done goofed"))
+public static String myString = "this is a string";
+
 public static String getErrorMessage(@Nullable Integer readValue) {
      return "Value must be between 20 and 50, but was " + readValue;
 }
