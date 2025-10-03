@@ -100,7 +100,7 @@ your_field = false
 Non javadoc comments will not be included as they are not exposed to the compiler
 
 ### Syncing
-By default all entries are synced with the server such that when a value is changed on the server the config values can be sent to the clients by calling `ConfigurableApi.saveChanges(world/level, true)`. See [ConfigurableApi](https://github.com/Bawnorton/Configurable/wiki/ConfigurableApi).
+By default all entries are synced with the server such that when a value is changed on the server the config values can be sent to the clients by calling `ConfigurableApi.saveChanges(world/level, true)`. See [ConfigurableApi](https://github.com/Bawnorton/Configurable/wiki/Configurable-API).
 
 You can turn off syncing by specifying
 ```java
