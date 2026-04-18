@@ -1,4 +1,4 @@
-# Custom Serialisation API
+# Custom Serialisation API (3.4.0+)
 
 This is you can register custom type serialisation in Configurable for:
 - JSON5 config files
