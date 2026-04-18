@@ -3,3 +3,4 @@
 - [@Configurable](https://github.com/Bawnorton/Configurable/wiki/Configurable)
   - [@Validator](https://github.com/Bawnorton/Configurable/wiki/Validator)
 - [API](https://github.com/Bawnorton/Configurable/wiki/Configurable-API)
+  - [Custom Serialisation](https://github.com/Bawnorton/Configurable/wiki/Custom-Serialisation)
