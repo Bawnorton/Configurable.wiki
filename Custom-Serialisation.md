@@ -83,7 +83,7 @@ or on Fabric add the entrypoint to `fabric.mod.json`:
 
 ## Programmatic Registration 
 
-If you control init ordering and register very early, for example in a mixin config, then you can register programmatically:
+If you control init ordering and register very early, for example in a mixin config, then you can register programmatically. Just be careful with what you reference as referencing minecraft classes directly or transitively can cause mixins from other mods to fail. The bootstrap is late enough that it's safe to load minecraft classes.
 
 ```java
 SerialisationApi.registerType(
